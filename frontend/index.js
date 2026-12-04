@@ -1,5 +1,3 @@
-const { use } = require("react");
-
 var users=[
     {
         "name":"John Doe",
@@ -40,3 +38,22 @@ function randomUser(){
         console.log(error);
     })
 }
+
+function myrandomUser(){
+    fetch("http://localhost:3000/api/users/randomuser")
+    .then(function(res){
+        return res.json();
+    })
+    .then(function(data){
+        var userImage=document.getElementById("user-image");
+        var userName=document.getElementById("user-name");
+        var userGender=document.getElementById("user-gender");
+        userImage.src=data.image;
+        userName.innerHTML=data.name;
+        userGender.innerHTML=data.gender;
+    })
+    .catch(function(error){
+        console.log(error);
+    })
+}
+
